@@ -5,7 +5,7 @@
 
 // CONFIGURATION
 // Replace this with your Google Sheet ID after publishing to web / sharing "Anyone with link can view"
-const GOOGLE_SHEET_ID = '1XzB9BlyRmsV6xI5Z_vX_Z3tXj8m-H183t5wG05vT7G4'; // Temporary placeholder or user-configured sheet ID
+const GOOGLE_SHEET_ID = '1YtnC__VpaPZQ65FW0xcX5joyWTZKdul27xFVbGydnig'; // Temporary placeholder or user-configured sheet ID
 const SHOP_PHONE = '919894842323'; // Shop WhatsApp number (with country code, e.g., 91 for India)
 const SHOP_CALL_NUMBER = '+919894842323'; // Direct calling phone number
 
