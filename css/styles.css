@@ -1,34 +1,30 @@
-/* 
+/*
    Raja Old Paper Store - Stylesheet
    Theme: Premium Dark - Charcoal & Saffron/Gold
    Fonts: Inter (English Body), Outfit (English Headings), Mukta Malar (Tamil)
+   Fonts are loaded with <link> tags in index.html (faster than @import).
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Mukta+Malar:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
-
 :root {
-    /* Premium Dark Theme */
-    --primary: #f59e0b;          /* Saffron / Gold */
-    --primary-dark: #d97706;     /* Deep amber */
-    --primary-light: rgba(245,158,11,0.12); /* Soft gold glow */
-    --secondary: #fb923c;        /* Warm orange */
-    --secondary-hover: #f97316;  /* Bright orange */
-    --background: #0f0f0f;       /* Near-black */
-    --surface: #1a1a1a;          /* Dark card surface */
-    --surface-2: #242424;        /* Slightly lighter surface */
-    --surface-3: #2e2e2e;        /* Hover/border surface */
-    --text-dark: #f1f5f9;        /* Off-white for headings */
-    --text-muted: #94a3b8;       /* Slate gray for body */
-    --border: rgba(255,255,255,0.08); /* Subtle borders */
-    --accent: #f59e0b;           /* Gold accent */
+    --primary: #f59e0b;
+    --primary-dark: #d97706;
+    --primary-light: rgba(245,158,11,0.12);
+    --secondary: #fb923c;
+    --secondary-hover: #f97316;
+    --background: #0f0f0f;
+    --surface: #1a1a1a;
+    --surface-2: #242424;
+    --surface-3: #2e2e2e;
+    --text-dark: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: rgba(255,255,255,0.08);
+    --accent: #f59e0b;
     --glow: rgba(245, 158, 11, 0.25);
-    
-    /* Typography */
+
     --font-en-body: 'Inter', sans-serif;
     --font-en-head: 'Outfit', sans-serif;
     --font-ta: 'Mukta Malar', sans-serif;
-    
-    /* Shadow & Radius */
+
     --radius-sm: 8px;
     --radius-md: 14px;
     --radius-lg: 22px;
@@ -37,8 +33,7 @@
     --shadow-md: 0 8px 24px rgba(0,0,0,0.5);
     --shadow-lg: 0 20px 40px rgba(0,0,0,0.6);
     --shadow-glow: 0 0 30px rgba(245, 158, 11, 0.2);
-    
-    /* Transitions */
+
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -52,6 +47,9 @@ html {
     background-color: var(--background);
     color: var(--text-dark);
 }
+
+/* Keep section titles clear of the fixed header when jumping to a section */
+section[id] { scroll-margin-top: 80px; }
 
 body {
     min-height: 100vh;
@@ -73,8 +71,21 @@ html[lang="ta"] h3, html[lang="ta"] h4 {
     font-weight: 700;
 }
 
+/* Tamil needs more line height, and no tracking or forced capitals */
+html[lang="ta"] h1 { line-height: 1.35; }
+html[lang="ta"] h2 { line-height: 1.4; }
+html[lang="ta"] .badge,
+html[lang="ta"] .form-group label,
+html[lang="ta"] .footer-links h4,
+html[lang="ta"] .footer-contact h4 { letter-spacing: 0; text-transform: none; }
+
 a { text-decoration: none; color: inherit; transition: var(--transition); }
 button, input, select, textarea { font-family: inherit; }
+
+:is(a, button, input, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
 
 /* Utility Classes */
 .container {
@@ -136,6 +147,8 @@ header.scrolled {
     color: var(--primary);
     font-family: var(--font-en-head);
 }
+
+html[lang="ta"] .logo { font-family: var(--font-ta); font-size: 1.25rem; }
 
 .logo svg {
     width: 30px; height: 30px;
@@ -262,7 +275,6 @@ header.scrolled {
     z-index: 0;
 }
 
-/* Animated grid lines */
 .hero-grid {
     display: grid;
     grid-template-columns: 1.2fr 0.8fr;
@@ -283,6 +295,8 @@ header.scrolled {
     margin-bottom: 24px;
     line-height: 1.15;
 }
+
+html[lang="ta"] .hero-content h1 { line-height: 1.35; }
 
 .hero-content p {
     font-size: 1.1rem;
@@ -319,10 +333,7 @@ header.scrolled {
     box-shadow: 0 4px 20px var(--glow);
 }
 
-.btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px var(--glow);
-}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--glow); }
 
 .btn-whatsapp {
     background: linear-gradient(135deg, #25d366, #1ebe5d);
@@ -330,10 +341,7 @@ header.scrolled {
     box-shadow: 0 4px 20px rgba(37,211,102,0.3);
 }
 
-.btn-whatsapp:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(37,211,102,0.4);
-}
+.btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,211,102,0.4); }
 
 .btn-outline {
     background: transparent;
@@ -341,11 +349,7 @@ header.scrolled {
     border: 1.5px solid rgba(245,158,11,0.5);
 }
 
-.btn-outline:hover {
-    background: var(--primary-light);
-    border-color: var(--primary);
-    transform: translateY(-2px);
-}
+.btn-outline:hover { background: var(--primary-light); border-color: var(--primary); transform: translateY(-2px); }
 
 .btn-location {
     background: linear-gradient(135deg, #3b82f6, #2563eb);
@@ -353,19 +357,12 @@ header.scrolled {
     box-shadow: 0 4px 20px rgba(59,130,246,0.3);
     width: 100%;
     margin-top: 4px;
-    margin-bottom: 12px;
+    margin-bottom: 4px;
 }
 
-.btn-location:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(59,130,246,0.4);
-}
+.btn-location:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(59,130,246,0.4); }
 
-.hero-info-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-}
+.hero-info-pills { display: flex; flex-wrap: wrap; gap: 16px; }
 
 .info-pill {
     display: flex;
@@ -440,10 +437,7 @@ header.scrolled {
 /* ================================================
    SECTION HEADERS
 ================================================ */
-.section-header {
-    max-width: 620px;
-    margin: 0 auto 56px;
-}
+.section-header { max-width: 620px; margin: 0 auto 56px; }
 
 .section-header h2 {
     font-size: 2.4rem;
@@ -454,11 +448,7 @@ header.scrolled {
     margin-bottom: 16px;
 }
 
-.section-header p {
-    color: var(--text-muted);
-    font-size: 1.05rem;
-    line-height: 1.7;
-}
+.section-header p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; }
 
 /* ================================================
    RATES SECTION
@@ -486,12 +476,7 @@ header.scrolled {
     gap: 16px;
 }
 
-.rates-header-title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
+.rates-header-title { display: flex; align-items: center; gap: 12px; }
 .rates-header-title h3 { color: var(--text-dark); font-size: 1.2rem; }
 .rates-header-title svg { width: 26px; height: 26px; color: var(--primary); }
 
@@ -503,6 +488,8 @@ header.scrolled {
     border-radius: var(--radius-sm);
     border: 1px solid var(--border);
 }
+
+.rates-update-time:empty { display: none; }
 
 .rates-grid {
     display: grid;
@@ -536,12 +523,7 @@ header.scrolled {
 .rate-card:hover { transform: translateY(-4px); border-color: rgba(245,158,11,0.3); box-shadow: 0 8px 24px rgba(245,158,11,0.12); }
 .rate-card:hover::before { opacity: 1; }
 
-.rate-card-main {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 14px;
-}
+.rate-card-main { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 
 .rate-icon-container {
     width: 44px; height: 44px;
@@ -552,11 +534,12 @@ header.scrolled {
     justify-content: center;
     font-size: 1.25rem;
     border: 1px solid rgba(245,158,11,0.2);
+    flex-shrink: 0;
 }
 
-.rate-item-name { font-weight: 600; font-size: 0.95rem; color: var(--text-dark); }
+.rate-item-name { font-weight: 600; font-size: 0.95rem; color: var(--text-dark); text-transform: capitalize; }
 
-.rate-price-container { display: flex; align-items: baseline; gap: 4px; }
+.rate-price-container { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
 
 .rate-price {
     font-size: 1.8rem;
@@ -565,6 +548,11 @@ header.scrolled {
     font-family: var(--font-en-head);
     line-height: 1;
 }
+
+/* Text such as "Call for rate" is shown smaller than a number */
+.rate-price.rate-text { font-size: 1.15rem; line-height: 1.3; }
+
+html[lang="ta"] .rate-price { font-family: var(--font-ta); }
 
 .rate-unit { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
 
@@ -597,7 +585,7 @@ header.scrolled {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-top: 8px;
+    margin-top: 16px;
     color: var(--primary);
 }
 
@@ -653,7 +641,7 @@ header.scrolled {
     border: 1px solid rgba(245,158,11,0.2);
 }
 
-.buy-details h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text-dark); }
+.buy-details h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text-dark); text-transform: capitalize; }
 .buy-details p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
 
 /* ================================================
@@ -661,11 +649,7 @@ header.scrolled {
 ================================================ */
 .steps-section { background: var(--surface); }
 
-.steps-wrapper {
-    position: relative;
-    max-width: 1000px;
-    margin: 0 auto;
-}
+.steps-wrapper { position: relative; max-width: 1000px; margin: 0 auto; }
 
 .steps-grid {
     display: grid;
@@ -757,7 +741,14 @@ header.scrolled {
     transform: translateY(8px);
 }
 
-.gallery-item:hover .gallery-overlay { opacity: 1; transform: translateY(0); }
+.gallery-item:hover .gallery-overlay,
+.gallery-item:focus-visible .gallery-overlay { opacity: 1; transform: translateY(0); }
+
+/* Phones and tablets have no hover, so always show the caption there */
+@media (hover: none) {
+    .gallery-overlay { opacity: 1; transform: none; }
+}
+
 .gallery-overlay h4 { font-size: 0.95rem; color: white; margin-bottom: 2px; }
 .gallery-overlay p { font-size: 0.75rem; opacity: 0.75; }
 
@@ -773,10 +764,11 @@ header.scrolled {
     align-items: center;
     opacity: 0;
     pointer-events: none;
+    visibility: hidden;
     transition: var(--transition);
 }
 
-.lightbox.active { opacity: 1; pointer-events: auto; }
+.lightbox.active { opacity: 1; pointer-events: auto; visibility: visible; }
 
 .lightbox-content { max-width: 90%; max-height: 80%; position: relative; }
 
@@ -815,11 +807,7 @@ header.scrolled {
 ================================================ */
 .contact-section { background: var(--surface); }
 
-.contact-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 48px;
-}
+.contact-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; }
 
 .pickup-card {
     background: var(--surface-2);
@@ -838,11 +826,7 @@ header.scrolled {
     background-clip: text;
 }
 
-.pickup-card > p {
-    color: var(--text-muted);
-    margin-bottom: 28px;
-    font-size: 0.9rem;
-}
+.pickup-card > p { color: var(--text-muted); margin-bottom: 28px; font-size: 0.9rem; }
 
 .form-group { margin-bottom: 18px; }
 
@@ -877,7 +861,6 @@ header.scrolled {
 
 textarea.form-input { resize: vertical; min-height: 90px; }
 
-/* Location share button helper text */
 .location-hint {
     font-size: 0.78rem;
     color: var(--text-muted);
@@ -984,7 +967,6 @@ footer {
 .footer-brand svg { width: 26px; height: 26px; fill: var(--primary); }
 
 .footer-links h4, .footer-contact h4 {
-    font-size: 1rem;
     margin-bottom: 20px;
     color: var(--primary);
     text-transform: uppercase;
@@ -992,23 +974,12 @@ footer {
     font-size: 0.8rem;
 }
 
-.footer-links ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
+.footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
 
 .footer-links a { opacity: 0.65; font-size: 0.875rem; }
 .footer-links a:hover { opacity: 1; color: var(--primary); padding-left: 4px; }
 
-.footer-contact ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    font-size: 0.875rem;
-}
+.footer-contact ul { list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 0.875rem; }
 
 .footer-contact li { display: flex; gap: 10px; align-items: flex-start; opacity: 0.65; }
 .footer-contact svg { width: 15px; height: 15px; fill: var(--primary); flex-shrink: 0; margin-top: 3px; }
@@ -1034,9 +1005,9 @@ footer {
 
 @media (max-width: 768px) {
     .section-padding { padding: 60px 0; }
-    
+
     .menu-toggle { display: flex; }
-    
+
     .nav-links {
         position: fixed;
         top: 0; right: -100%;
@@ -1052,14 +1023,15 @@ footer {
         transition: var(--transition);
         z-index: 1000;
         border-left: 1px solid var(--border);
+        visibility: hidden; /* keeps the closed menu out of keyboard Tab order */
     }
-    
-    .nav-links.active { right: 0; }
-    
+
+    .nav-links.active { right: 0; visibility: visible; }
+
     .menu-toggle.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
     .menu-toggle.active span:nth-child(2) { opacity: 0; }
     .menu-toggle.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
-    
+
     .hero { padding-top: 100px; min-height: auto; }
     .hero-grid { grid-template-columns: 1fr; gap: 40px; }
     .hero-content { text-align: center; margin: 0 auto; }
@@ -1068,14 +1040,14 @@ footer {
     .hero-info-pills { justify-content: center; }
     .hero-image-card { aspect-ratio: 1.3/1; max-width: 420px; margin: 0 auto; transform: none; }
     .hero-badge { left: 20px; bottom: -16px; }
-    
+
     .contact-grid { grid-template-columns: 1fr; gap: 32px; }
     .footer-grid { grid-template-columns: 1fr; }
     .steps-grid { grid-template-columns: 1fr; }
-    
+
     .step-card { flex-direction: row; text-align: left; align-items: flex-start; gap: 16px; }
     .step-number { margin-bottom: 0; flex-shrink: 0; }
-    
+
     .rates-wrapper { padding: 20px 16px; }
     .section-header h2 { font-size: 1.9rem; }
 }
@@ -1084,5 +1056,13 @@ footer {
     .hero-content h1 { font-size: 1.8rem; }
     .btn { width: 100%; }
     .pickup-card { padding: 24px 16px; }
-    .footer-grid { grid-template-columns: 1fr; }
+    .rates-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .rate-card { padding: 14px; }
+    .rate-price { font-size: 1.5rem; }
+}
+
+/* Respect "reduce motion" settings */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
 }
